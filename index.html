@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending Video</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+
+body {
+  height:100vh;
+  font-family:Arial, sans-serif;
+  background:#0a0a0a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* BACKGROUND GLOW */
+body::before, body::after {
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  filter:blur(140px);
+  z-index:0;
+}
+
+body::before {
+  background:#ff0066;
+  top:-100px;
+  left:-100px;
+}
+
+body::after {
+  background:#00f0ff;
+  bottom:-100px;
+  right:-100px;
+}
+
+/* CARD */
+.card {
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:700px;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(18px);
+  text-align:center;
+  box-shadow:0 0 40px rgba(0,0,0,0.6);
+  animation:fadeIn 1s ease;
+}
+
+/* TITLE */
+.title {
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+/* IMAGE */
+.thumb {
+  width:100%;
+  max-height:65vh;
+  object-fit:cover;
+  border-radius:15px;
+  margin:15px 0;
+}
+
+/* BUTTON */
+.btn {
+  display:inline-block;
+  padding:15px 30px;
+  border-radius:50px;
+  font-size:18px;
+  font-weight:bold;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(90deg,#ff0080,#ff8c00);
+  box-shadow:0 0 20px rgba(255,0,120,0.7);
+  transition:0.3s;
+  animation:pulse 1.5s infinite;
+}
+
+.btn:hover {
+  transform:scale(1.08);
+}
+
+/* PULSE */
+@keyframes pulse {
+  0% {box-shadow:0 0 15px rgba(255,0,120,0.5);}
+  50% {box-shadow:0 0 35px rgba(255,0,120,1);}
+  100% {box-shadow:0 0 15px rgba(255,0,120,0.5);}
+}
+
+/* LOADING SCREEN */
+.loader {
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  flex-direction:column;
+  display:none;
+}
+
+.spinner {
+  border:4px solid #333;
+  border-top:4px solid #ff2d55;
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  animation:spin 1s linear infinite;
+  margin-bottom:15px;
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg);}
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(40px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="title">🔥 TRENDING VIDEO 🔥</div>
+
+  <img src="https://cdn.aceimg.com/953830645.jpg" class="thumb">
+
+  <p>Tap below to watch full video 👇</p>
+
+  <a href="#" class="btn" onclick="startAction(event)">
+    ▶ WATCH NOW
+  </a>
+</div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="spinner"></div>
+  <div>Loading video...</div>
+</div>
+
+<!-- AUDIO -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+function startAction(e){
+  e.preventDefault();
+
+  // sound
+  let sound = document.getElementById("clickSound");
+  sound.currentTime = 0;
+  sound.play();
+
+  // getar HP (kalau support)
+  if (navigator.vibrate) {
+    navigator.vibrate(100);
+  }
+
+  // tampilkan loading
+  document.getElementById("loader").style.display = "flex";
+
+  // redirect delay
+  setTimeout(()=>{
+    window.location.href = "https://constellationexclusion.com/qyjtm9uh?key=eb2e886a8ac7e18b8c20a0e96d0e8c50";
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
